@@ -22,7 +22,26 @@ TestTrust is a lightweight, offline Python CLI that detects suspicious test modi
 
 ## Installation
 
-Requires **Python 3.11+** and **Git**.
+Requires **Python 3.11+** and **Git** (or Docker for the container image).
+
+### From GitHub Releases
+
+Download the wheel (`.whl`) and `SHA256SUMS.txt` from the [Releases page](https://github.com/ravichauhan/testtrust/releases):
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+pip install testtrust-0.1.0-py3-none-any.whl
+```
+
+### From GitHub Packages (Docker / GHCR)
+
+```bash
+docker pull ghcr.io/ravichauhan/testtrust:0.1.0
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" \
+  ghcr.io/ravichauhan/testtrust:0.1.0 scan --base main
+```
+
+### From source
 
 ```bash
 pip install .

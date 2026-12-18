@@ -34,7 +34,7 @@ Requirements for PRs:
 1. Document the rule ID (`TT0xx`), default severity, and confidence (`confirmed` vs `heuristic`).
 2. Minimize false positives — prefer `heuristic` / `medium` when intent cannot be proven structurally.
 3. Escape/sanitize all dynamic strings in terminal and Markdown formatters.
-4. Update `README.md` and `CHANGELOG.md`.
+4. Update `src/testtrust/rules.py`, `RULES.md`, `README.md`, and `CHANGELOG.md`.
 
 ## Releasing
 

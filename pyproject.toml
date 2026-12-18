@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "testtrust"
-version = "0.1.0"
-description = "Lightweight CLI that detects weakened tests, removed assertions and suspicious test changes introduced by AI coding agents. No LLM required."
+version = "0.2.0"
+description = "Offline Python CLI that detects weakened tests, removed assertions, skips, suppressed failures, and CI/coverage regressions in Git diffs. No LLM required."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

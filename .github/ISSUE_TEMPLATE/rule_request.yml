@@ -1,0 +1,23 @@
+name: Rule or feature request
+description: Propose a new test-integrity detection rule or CLI improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What test integrity regression or workflow gap should TestTrust address?
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Positive and negative examples
+      description: Show both a suspicious diff that should trigger and a legitimate edit that should not.
+    validations:
+      required: true
+  - type: textarea
+    id: confidence
+    attributes:
+      label: Expected confidence and severity
+      description: Can this be structurally confirmed or should it be heuristic?

@@ -132,4 +132,4 @@ def test_python_module_entrypoint() -> None:
         text=True,
         check=True,
     )
-    assert "testtrust 0.1.0" in proc.stdout
+    assert "testtrust 0.2.0" in proc.stdout

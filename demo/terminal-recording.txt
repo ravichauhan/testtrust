@@ -1,0 +1,79 @@
+=== 1. Baseline test suite on main ===
+......                                                                                       [100%]
+6 passed in 0.04s
+
+=== 2. Running pytest after simulated AI-agent edit ===
+.s..                                                                                         [100%]
+3 passed, 1 skipped in 0.06s
+pytest exit code: 0
+
+=== 3. Running TestTrust scan --base main ===
+TestTrust mode=diff | base=main (2726d8689c44) | files=2
+┏━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Severity ┃ Confidence ┃ Rule  ┃ Location                 ┃ Finding                               ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ HIGH     │ confirmed  │ TT009 │ pyproject.toml:2         │ Coverage threshold 'fail_under'       │
+│          │            │       │                          │ dropped from 95% to 65%.              │
+│          │            │       │                          │   before: fail_under = 95             │
+│          │            │       │                          │   after: fail_under = 65              │
+│          │            │       │                          │   fix: Keep or raise the coverage     │
+│          │            │       │                          │ threshold and add tests covering new  │
+│          │            │       │                          │ code paths.                           │
+│ HIGH     │ confirmed  │ TT005 │ tests/test_billing.py:12 │ Unconditional skip added in           │
+│          │            │       │                          │ 'test_refund_positive'.               │
+│          │            │       │                          │   pytest.mark.skip(reason='fails      │
+│          │            │       │                          │ after refactor')                      │
+│          │            │       │                          │   fix: Fix the underlying failure     │
+│          │            │       │                          │ instead of skipping; if truly         │
+│          │            │       │                          │ platform-specific, gate with a narrow │
+│          │            │       │                          │ skipif condition and link an issue.   │
+│ HIGH     │ confirmed  │ TT011 │ tests/test_billing.py:20 │ Exception handler silently suppresses │
+│          │            │       │                          │ assertion/failure in                  │
+│          │            │       │                          │ 'test_negative_amount_rejected'.      │
+│          │            │       │                          │   except (Exception): pass            │
+│          │            │       │                          │   fix: Remove the suppressing handler │
+│          │            │       │                          │ and use pytest.raises(...) for        │
+│          │            │       │                          │ expected exceptions so unexpected     │
+│          │            │       │                          │ failures abort the test.              │
+│ MEDIUM   │ heuristic  │ TT007 │ tests/test_billing.py:7  │ New mocking call in                   │
+│          │            │       │                          │ 'test_calculate_total_discount'       │
+│          │            │       │                          │ targets imported symbol               │
+│          │            │       │                          │ 'billing.calculate_total'.            │
+│          │            │       │                          │   patch('billing.calculate_total',    │
+│          │            │       │                          │ return_value=80)                      │
+│          │            │       │                          │   fix: Mock only external I/O         │
+│          │            │       │                          │ boundaries (network, clock,           │
+│          │            │       │                          │ third-party APIs), not the code being │
+│          │            │       │                          │ verified.                             │
+│ MEDIUM   │ heuristic  │ TT004 │ tests/test_billing.py:9  │ Assertion in                          │
+│          │            │       │                          │ 'test_calculate_total_discount' may   │
+│          │            │       │                          │ be weaker than before.                │
+│          │            │       │                          │   before: assert result == 80         │
+│          │            │       │                          │   after: assert result is not None    │
+│          │            │       │                          │   fix: Assert the exact expected      │
+│          │            │       │                          │ value, state, or tight numeric        │
+│          │            │       │                          │ tolerance rather than truthiness,     │
+│          │            │       │                          │ self-equality, ANY, or wide           │
+│          │            │       │                          │ tolerances.                           │
+│ MEDIUM   │ heuristic  │ TT008 │ tests/test_billing.py:22 │ Exception message validation removed  │
+│          │            │       │                          │ in 'test_negative_amount_rejected'.   │
+│          │            │       │                          │   after: pytest.raises(ValueError)    │
+│          │            │       │                          │   fix: Assert the specific exception  │
+│          │            │       │                          │ class and keep match= regex checks    │
+│          │            │       │                          │ for meaningful error messages.        │
+│ MEDIUM   │ confirmed  │ TT012 │ tests/test_billing.py:26 │ Parameterized test cases reduced in   │
+│          │            │       │                          │ 'test_calculate_total_no_discount' (3 │
+│          │            │       │                          │ -> 1).                                │
+│          │            │       │                          │   before:                             │
+│          │            │       │                          │ pytest.mark.parametrize('amount',     │
+│          │            │       │                          │ [10, 20, 100])                        │
+│          │            │       │                          │   after:                              │
+│          │            │       │                          │ pytest.mark.parametrize('amount',     │
+│          │            │       │                          │ [10])                                 │
+│          │            │       │                          │   fix: Restore removed cases and fix  │
+│          │            │       │                          │ the implementation, or explain why    │
+│          │            │       │                          │ those input scenarios are no longer   │
+│          │            │       │                          │ valid.                                │
+└──────────┴────────────┴───────┴──────────────────────────┴───────────────────────────────────────┘
+Summary: 3 high, 4 medium, 0 low (4 confirmed, 3 heuristic)
+testtrust exit code: 1

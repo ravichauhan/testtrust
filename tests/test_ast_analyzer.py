@@ -273,8 +273,9 @@ def test_tt005_and_tt006_markers_and_if_skip() -> None:
         "        assert 1 == 1\n"
     )
     findings = analyze_test_change(_mod(before, after_skip))
-    assert sum(1 for f in findings if f.rule_id == "TT005" and f.severity == Severity.HIGH) == 2
-    assert sum(1 for f in findings if f.rule_id == "TT005" and f.severity == Severity.MEDIUM) == 2
+    # @mark.skip, @mark.skipif(True), pytest.skip('uncond') are HIGH; if False dead branch skipped
+    assert sum(1 for f in findings if f.rule_id == "TT005" and f.severity == Severity.HIGH) == 3
+    assert sum(1 for f in findings if f.rule_id == "TT005" and f.severity == Severity.MEDIUM) == 0
 
     # Annotated pytestmark
     after_xfail = (

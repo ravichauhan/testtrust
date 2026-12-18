@@ -1,0 +1,7 @@
+- id: testtrust
+  name: TestTrust (staged test integrity check)
+  description: Detect weakened tests, removed assertions, skips, and CI/coverage regressions in staged changes.
+  entry: testtrust scan --staged
+  language: python
+  pass_filenames: false
+  always_run: true

@@ -98,9 +98,9 @@ def test_renamed_deleted_and_spaces_and_filter_neutralization(
     repo.write("src/unrelated.py", "x = 1\n")
     repo.commit_all("base")
 
-    # Configure a filter entry and verify _neutralize_filters finds it
+    # Configure a filter entry and verify _neutralize_filters returns safe key/value pair
     repo.git("config", "filter.evil.clean", "echo pwned")
-    assert "-c" in _neutralize_filters(repo.path)
+    assert ("filter.evil.clean", "") in _neutralize_filters(repo.path)
 
     repo.git("mv", "tests/test_old.py", "tests/test_new.py")
     (repo.path / "tests/test_drop me.py").unlink()

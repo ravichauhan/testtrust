@@ -1,0 +1,44 @@
+name: TestTrust
+description: Detect weakened tests, removed assertions, skips, and lowered coverage thresholds using Git + Python AST.
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  base:
+    description: Base Git ref to compare against (e.g., origin/main).
+    required: false
+    default: origin/main
+  format:
+    description: Output format (terminal, json, markdown).
+    required: false
+    default: markdown
+  strict:
+    description: Fail on any finding (high, medium, or low).
+    required: false
+    default: "false"
+  repo:
+    description: Path inside the Git repository to scan.
+    required: false
+    default: "."
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install TestTrust
+      shell: bash
+      run: python -m pip install --no-cache-dir "${{ github.action_path }}"
+
+    - name: Run TestTrust scan
+      shell: bash
+      run: |
+        args=(scan --repo "${{ inputs.repo }}" --base "${{ inputs.base }}" --format "${{ inputs.format }}")
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          args+=(--strict)
+        fi
+        testtrust "${args[@]}"
